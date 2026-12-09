@@ -86,6 +86,11 @@ public enum TextInputPolicy {
         return [""] + candidates.sorted()
     }
 
+    /// True when the leading words address a text skill, so a query or prompt is being dictated.
+    public static func isDictatingText(_ command: String) -> Bool {
+        WakePhrase.rangedWords(command).prefix(5).contains { ["claude", "google"].contains($0.word) }
+    }
+
     public static func routingEnvelope(command: String, skills: [SavedSkill]) -> (command: String, service: String)? {
         let tokens = WakePhrase.rangedWords(command)
         for (index, token) in tokens.enumerated() {

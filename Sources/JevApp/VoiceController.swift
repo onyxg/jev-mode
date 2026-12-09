@@ -406,7 +406,9 @@ final class VoiceController: ObservableObject {
     private func startSpeech() throws {
         lastSpeech = ""
         try speech.start(
-            locale: locale, hints: wakeAliases + skills.filter(\.enabled).flatMap(\.phrases) + apps.map(\.name),
+            locale: locale, hints: wakeAliases + wakeAliases.prefix(2).flatMap { alias in
+                ["Claude", "desktop Claude", "code Claude"].map { "\(alias) \($0)" }
+            } + skills.filter(\.enabled).flatMap(\.phrases) + apps.map(\.name),
             minimumRMS: Float(pow(10, thresholdDB / 20))
         )
     }
@@ -470,7 +472,10 @@ final class VoiceController: ObservableObject {
         pending?.cancel()
         pending = Task { [weak self] in
             while let self, self.listening, !self.busy, !self.holding, !self.released {
-                let remaining = self.endpoint.remaining(at: ProcessInfo.processInfo.systemUptime)
+                let remaining = self.endpoint.remaining(
+                    at: ProcessInfo.processInfo.systemUptime,
+                    extraQuiet: TextInputPolicy.isDictatingText(self.candidate) ? 0.8 : 0
+                )
                 if remaining <= 0 {
                     self.activity.add(stage: "Speech", message: "Command ended after a quiet gap and stable transcript.")
                     self.submit()

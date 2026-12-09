@@ -15,11 +15,13 @@ public struct SpeechEndpoint {
     public mutating func textChanged(at time: Double) { lastText = time }
     public mutating func reset() { lastVoice = nil; lastText = nil }
 
-    public func remaining(at time: Double) -> Double {
-        guard let lastText else { return quietGap }
+    /// `extraQuiet` lengthens the gap while dictating free text, where people pause to think.
+    public func remaining(at time: Double, extraQuiet: Double = 0) -> Double {
+        let gap = quietGap + min(2, max(0, extraQuiet.isFinite ? extraQuiet : 0))
+        guard let lastText else { return gap }
         return max(
             0, Self.stableTextSeconds - (time - lastText),
-            quietGap - (time - (lastVoice ?? lastText))
+            gap - (time - (lastVoice ?? lastText))
         )
     }
 }

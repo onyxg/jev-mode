@@ -135,4 +135,14 @@ final class TextSkillTests: XCTestCase {
         XCTAssertTrue(try TextInputPolicy.searchURL(step: step, text: "C++").absoluteString.contains("q=C%2B%2B"))
         XCTAssertTrue(CommandPolicy.googleURL(query: "C++").absoluteString.contains("q=C%2B%2B"))
     }
+
+    func testDictatedTextExtendsQuietGapOnly() {
+        var endpoint = SpeechEndpoint(quietSeconds: 0.9)
+        endpoint.textChanged(at: 0)
+        endpoint.voice(at: 0)
+        XCTAssertEqual(endpoint.remaining(at: 1, extraQuiet: 0), 0)
+        XCTAssertEqual(endpoint.remaining(at: 1, extraQuiet: 0.8), 0.7, accuracy: 0.001)
+        XCTAssertTrue(TextInputPolicy.isDictatingText("Claude explain actors"))
+        XCTAssertFalse(TextInputPolicy.isDictatingText("open Chrome"))
+    }
 }
