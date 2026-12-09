@@ -652,7 +652,7 @@ final class VoiceController: ObservableObject {
                     }
                     if skill.steps.contains(where: { $0.kind == .claudeDraft }), executeActions {
                         status = draftTarget == .website
-                            ? "Claude website opened. Draft copied: paste and review. Nothing sent."
+                            ? "Claude website opened with the draft prefilled. Review it; nothing sent."
                             : "Claude draft link opened. Review in Claude. Nothing sent."
                     }
                 } else {
@@ -750,11 +750,7 @@ final class VoiceController: ObservableObject {
             guard let text, let draftTarget else { throw JevError.invalidDecision("No Claude prompt or target was supplied.") }
             let url = try draftTarget.draftURL(text: text)
             if draftTarget == .website {
-                NSPasteboard.general.clearContents()
-                guard NSPasteboard.general.setString(text, forType: .string) else {
-                    throw JevError.runtime("Could not copy the Claude draft. No website opened.")
-                }
-                guard NSWorkspace.shared.open(url) else { throw JevError.runtime("Draft copied, but the Claude website could not open.") }
+                guard NSWorkspace.shared.open(url) else { throw JevError.runtime("The Claude website could not open.") }
             } else {
                 guard let application = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.anthropic.claudefordesktop") else {
                     throw JevError.runtime("Claude Desktop is unavailable. No other target opened.")
@@ -779,7 +775,7 @@ final class VoiceController: ObservableObject {
         case .searchWebsite: return "Encoded query handed to the browser; search results are not verified."
         case .claudeDraft:
             return draftTarget == .website
-                ? "Claude website handed to browser; draft copied for manual paste. Nothing submitted."
+                ? "Prefilled Claude link handed to browser; composer contents are not verified. Nothing submitted."
                 : "Draft link handed to Claude Desktop; composer contents are not verified. Nothing submitted."
         }
     }

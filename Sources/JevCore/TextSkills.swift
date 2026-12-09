@@ -11,7 +11,7 @@ public enum ClaudeTarget: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .website: return "Claude website (copy draft to clipboard)"
+        case .website: return "Claude website (prefilled draft)"
         case .desktop: return "Claude Desktop chat"
         case .code: return "Claude Desktop Code section"
         }
@@ -50,7 +50,7 @@ public enum ClaudeTarget: String, Codable, CaseIterable, Sendable {
         components.scheme = self == .website ? "https" : "claude"
         components.host = self == .code ? "code" : "claude.ai"
         components.path = "/new"
-        if self != .website, !text.isEmpty {
+        if !text.isEmpty {
             components.queryItems = [URLQueryItem(name: "q", value: text)]
             components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         }

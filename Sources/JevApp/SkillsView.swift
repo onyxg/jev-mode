@@ -80,7 +80,7 @@ struct SkillsView: View {
                                 Text("Stops on the first failure. Completed steps are not undone. Website contents and app-specific outcomes are not verified.")
                                     .font(.caption).foregroundStyle(.secondary)
                                 if let input = skill.textInput {
-                                    Text("\(input.title): Qwen copies and lightly cleans your words. Claude drafts are never sent; website drafts replace the clipboard for you to paste.")
+                                    Text("\(input.title): Qwen copies and lightly cleans your words. Claude drafts are never sent; website drafts prefill the composer for you to review.")
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 HStack {

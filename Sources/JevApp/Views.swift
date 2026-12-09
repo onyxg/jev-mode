@@ -92,6 +92,13 @@ struct SettingsView: View {
     @State private var quietSeconds = 0.9
     @State private var thresholdDB = -42.0
 
+    private static var versionLabel: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "development"
+        guard let build = info?["CFBundleVersion"] as? String else { return version }
+        return "\(version) (build \(build))"
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -102,6 +109,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Jev").font(.largeTitle.weight(.semibold))
                         Text("A voice shortcut for your Mac.").foregroundStyle(.secondary)
+                        Text("Version \(Self.versionLabel)").font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
                 }
@@ -217,7 +225,7 @@ struct SettingsView: View {
                         .font(.headline)
                     Text("Audio stays in macOS on-device speech recognition. Wake-gated or explicitly inspected command text and enabled skill examples go only to Ollama on this Mac. The local model chooses a saved skill or built-in action. No audio or command history is written to disk unless you explicitly export opted-in debug content.")
                         .font(.caption).foregroundStyle(.secondary)
-                    Text("Skills add approved app, website, Shortcut, text-search, and Claude-draft steps. Executing a search sends the query to its saved website. Claude drafts may reach Claude history or sync, but Jev never sends a message. Website drafts replace the clipboard and wait for you to paste. Skills use their own minimum confidence (default 85%); built-in actions require 85%. Scores are model estimates.")
+                    Text("Skills add approved app, website, Shortcut, text-search, and Claude-draft steps. Executing a search sends the query to its saved website. Claude drafts may reach Claude history or sync, but Jev never sends a message. Website drafts open a prefilled composer for you to review. Skills use their own minimum confidence (default 85%); built-in actions require 85%. Scores are model estimates.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }

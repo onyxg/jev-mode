@@ -88,7 +88,11 @@ final class TextSkillTests: XCTestCase {
             XCTAssertEqual(parts.path, "/new")
             XCTAssertEqual(parts.queryItems, [URLQueryItem(name: "q", value: prompt)])
         }
-        XCTAssertEqual(try ClaudeTarget.website.draftURL(text: prompt).absoluteString, "https://claude.ai/new")
+        let website = try XCTUnwrap(URLComponents(url: ClaudeTarget.website.draftURL(text: prompt), resolvingAgainstBaseURL: false))
+        XCTAssertEqual(website.scheme, "https")
+        XCTAssertEqual(website.host, "claude.ai")
+        XCTAssertEqual(website.path, "/new")
+        XCTAssertEqual(website.queryItems, [URLQueryItem(name: "q", value: prompt)])
         XCTAssertTrue(try ClaudeTarget.desktop.draftURL(text: "explain C++").absoluteString.contains("C%2B%2B"))
     }
 
