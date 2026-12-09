@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>Jev</string>
+    <key>CFBundleIdentifier</key><string>local.jev.voice</string>
+    <key>CFBundleName</key><string>Jev</string>
+    <key>CFBundleDisplayName</key><string>Jev</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.4.2</string>
+    <key>CFBundleVersion</key><string>6</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Jev listens locally for your wake phrase and spoken Mac commands. Audio is not sent to a cloud speech service.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Jev converts spoken commands to text using on-device macOS speech recognition only.</string>
+</dict>
+</plist>

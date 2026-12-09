@@ -1,0 +1,12 @@
+.build/
+dist/
+.DS_Store
+.venv-mlx/
+.swiftpm/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+experiments/jev-tiny/results/
+experiments/d3-mini/results/
